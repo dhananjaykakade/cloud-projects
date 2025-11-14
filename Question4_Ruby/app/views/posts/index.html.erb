@@ -1,0 +1,27 @@
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+  <h2>All Blog Posts</h2>
+  <%= link_to "New Post", new_post_path, class: "btn" %>
+</div>
+
+<% if @posts.empty? %>
+  <p style="text-align: center; color: #666; padding: 40px;">No posts yet. Create your first post!</p>
+<% else %>
+  <div style="display: grid; gap: 20px;">
+    <% @posts.each do |post| %>
+      <div style="border: 1px solid #ddd; border-radius: 8px; padding: 20px; background: #f8f9fa;">
+        <h3 style="color: #667eea; margin-bottom: 10px;">
+          <%= link_to post.title, post, style: "text-decoration: none; color: inherit;" %>
+        </h3>
+        <p style="color: #666; margin-bottom: 10px;">
+          By <%= post.author %> on <%= post.created_at.strftime("%B %d, %Y") %>
+        </p>
+        <p style="margin-bottom: 15px;"><%= truncate(post.content, length: 200) %></p>
+        <div style="display: flex; gap: 10px;">
+          <%= link_to "Read More", post, class: "btn" %>
+          <%= link_to "Edit", edit_post_path(post), class: "btn" %>
+          <%= button_to "Delete", post, method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

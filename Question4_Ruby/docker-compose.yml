@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: rails_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: blog_development
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password123
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rails_app:
+    build: .
+    container_name: rails_blog_app
+    restart: unless-stopped
+    environment:
+      DB_USERNAME: postgres
+      DB_PASSWORD: password123
+      DB_HOST: postgres
+      DB_PORT: 5432
+      RAILS_ENV: development
+      SECRET_KEY_BASE: rails-docker-secret-key-change-in-production
+    ports:
+      - "3001:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - app_network
+    volumes:
+      - ./app:/app/app
+      - ./config:/app/config
+      - ./db:/app/db
+    command: >
+      bash -c "bundle exec rails db:create db:migrate &&
+               bundle exec rails db:seed || true &&
+               bundle exec rails server -b 0.0.0.0"
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  app_network:
+    driver: bridge

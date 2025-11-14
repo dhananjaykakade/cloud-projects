@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} - Django Blog{% endblock %}
+
+{% block content %}
+<article>
+    <h2 style="color: #667eea; margin-bottom: 20px;">{{ post.title }}</h2>
+    
+    <div class="post-meta" style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 2px solid #ddd;">
+        By <strong>{{ post.author.username }}</strong> | 
+        {{ post.published_at|date:"F d, Y" }} | 
+        Category: {{ post.category.name }} | 
+        {{ post.views }} views
+    </div>
+    
+    <div style="line-height: 1.8; margin-bottom: 40px;">
+        {{ post.content|linebreaks }}
+    </div>
+    
+    <!-- Comments Section -->
+    <div style="background: #f8f9fa; padding: 30px; border-radius: 8px; margin-bottom: 30px;">
+        <h3 style="margin-bottom: 20px;">Comments ({{ comments.count }})</h3>
+        
+        {% for comment in comments %}
+            <div style="background: white; padding: 15px; border-radius: 5px; margin-bottom: 15px;">
+                <strong>{{ comment.author_name }}</strong>
+                <span style="color: #666; font-size: 12px;">| {{ comment.created_at|date:"M d, Y H:i" }}</span>
+                <p style="margin-top: 10px; color: #333;">{{ comment.content }}</p>
+            </div>
+        {% empty %}
+            <p style="color: #666;">No comments yet. Be the first to comment!</p>
+        {% endfor %}
+    </div>
+    
+    <!-- Comment Form -->
+    <div style="background: #f8f9fa; padding: 30px; border-radius: 8px;">
+        <h3 style="margin-bottom: 20px;">Leave a Comment</h3>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn">Submit Comment</button>
+        </form>
+    </div>
+    
+    <div style="margin-top: 30px;">
+        <a href="{% url 'post_list' %}" class="btn">← Back to Posts</a>
+    </div>
+</article>
+{% endblock %}

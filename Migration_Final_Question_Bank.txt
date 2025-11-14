@@ -1,0 +1,88 @@
+💻 Application Deployment & Migration Question Bank (10 Tasks)
+
+Generic Instruction:
+Each student must complete one assigned question.
+You are required to deploy, run, migrate, and demonstrate the chosen application on both Windows and Linux (VirtualBox) environments.
+Students are free to choose any open-source project from GitHub that fits the technology stack mentioned in the question.
+Refer to the respective GitHub repository’s documentation for setup and deployment instructions.
+Take screenshots for each step and upload all screenshots to a Google Doc.
+
+
+Question 1 (Node Application)
+Select any web application (Node.js).
+1. Set up the application on your Windows system inside a folder named C:\docker_app_lab1.
+2. Deploy and run the application. Show it to the examiner and take screenshots.
+3. Migrate the application setup to a Linux system inside VirtualBox, placing it in /home/student/docker_app_lab1/.
+4. Deploy and run it in Linux, take screenshots, and upload all to a Google Doc.
+
+
+Question 2 (PHP Application)
+Select a PHP application (simple PHP app).
+1. Set up the application on Windows inside folder C:\php_app_lab2.
+2. Deploy and run the application. Show it to the examiner and take screenshots.
+3. Migrate the same app to Linux (/home/student/php_app_lab2/) and deploy it.
+4. Take screenshots of setup, migration, and successful Linux deployment. Upload to Google Doc.
+
+
+Question 3 (Django Application)
+Choose a Django web application.
+1. Create and run the app on Windows in folder C:\python_lab3.
+2. Deploy and show it to the examiner. Take screenshots.
+3. Migrate to Linux VirtualBox at /home/student/python_lab3/ and deploy there.
+4. Capture screenshots from both OS environments and upload to Google Doc.
+
+
+Question 4 (Ruby Application)
+Choose a Ruby on Rails or Sinatra application.
+1. Create and deploy the app in Windows folder C:\ruby_lab5.
+2. Show the running app to the examiner and take screenshots.
+3. Migrate the same folder to Linux (/home/student/ruby_lab5/) and deploy there.
+4. Take screenshots and upload them in a Google Doc.
+
+
+Question 5 (Python Application)
+Choose a Simple Python app.
+1. Set up in Windows under C:\docker_lab6.
+2. Deploy and show it to the examiner. Take screenshots.
+3. Migrate Docker configuration to Linux /home/student/docker_lab6/ and deploy it.
+4. Upload screenshots from both OS environments.
+
+
+Question 6 (Python Flask Application)
+Select a Simple Flask To-do App.
+1. Set up under C:\python_lab13.
+2. Deploy and show it to the examiner. Take screenshots.
+3. Migrate to Linux /home/student/python_lab13/ and deploy there.
+4. Capture screenshots and upload to Google Doc.
+
+
+Question 7 (Java Application)
+Choose a Java Maven web project.
+1. Place files in C:\java_lab14.
+2. Deploy and show to the examiner. Take screenshots.
+3. Move project to /home/student/java_lab14/ and deploy on Linux.
+4. Take screenshots of both deployments and upload.
+
+
+Question 8 (Ruby Application)
+Create a Ruby Sinatra microservice app.
+1. Place app in C:\ruby_lab15.
+2. Deploy and show it to the examiner. Take screenshots.
+3. Migrate to /home/student/ruby_lab15/ and deploy there.
+4. Add screenshots of running app on both systems to Google Doc.
+
+
+Question 9 (PHP Application)
+Choose a simple PHP form submission app.
+1. Set up in Windows under C:\php_lab17.
+2. Deploy and show it to the examiner. Take screenshots.
+3. Move app to /home/student/php_lab17/ and deploy on Linux.
+4. Capture screenshots and upload to Google Doc.
+
+
+Question 10 (Python Application)
+Select a Django Blog or Notes App.
+1. Set up under C:\python_lab18.
+2. Deploy and show it to the examiner. Take screenshots.
+3. Migrate to /home/student/python_lab18/ in Linux.
+4. Deploy, show again, and upload screenshots to Google Doc.

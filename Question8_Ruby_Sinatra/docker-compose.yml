@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: sinatra_mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - app_network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  sinatra_app:
+    build: .
+    container_name: sinatra_api_app
+    restart: unless-stopped
+    environment:
+      MONGO_URL: mongodb://admin:password123@mongodb:27017
+      MONGO_DB: products_db
+      RACK_ENV: production
+    ports:
+      - "4567:4567"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - app_network
+    volumes:
+      - ./app.rb:/app/app.rb
+
+volumes:
+  mongo_data:
+    driver: local
+
+networks:
+  app_network:
+    driver: bridge

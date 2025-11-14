@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Tasks List{% endblock %}
+
+{% block extra_css %}
+<style>
+    .task-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+    }
+    .task-card {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        border-left: 4px solid #667eea;
+    }
+    .task-card.completed { opacity: 0.6; border-left-color: #28a745; }
+    .task-title {
+        font-size: 1.5em;
+        color: #333;
+        margin-bottom: 10px;
+    }
+    .task-title.completed { text-decoration: line-through; }
+    .task-description { color: #666; margin-bottom: 15px; line-height: 1.6; }
+    .task-meta {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+    }
+    .badge {
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.9em;
+        font-weight: 600;
+    }
+    .badge-low { background: #d4edda; color: #155724; }
+    .badge-medium { background: #fff3cd; color: #856404; }
+    .badge-high { background: #f8d7da; color: #721c24; }
+    .task-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #999;
+    }
+    .empty-state h2 { font-size: 2em; margin-bottom: 20px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="task-header">
+    <h2>All Tasks</h2>
+    <a href="{% url 'task_create' %}" class="btn btn-primary">➕ Add New Task</a>
+</div>
+
+{% if tasks %}
+    {% for task in tasks %}
+    <div class="task-card {% if task.completed %}completed{% endif %}">
+        <div class="task-title {% if task.completed %}completed{% endif %}">
+            {{ task.title }}
+        </div>
+        <div class="task-description">{{ task.description }}</div>
+        <div class="task-meta">
+            <span class="badge badge-{{ task.priority }}">{{ task.get_priority_display }}</span>
+            <span class="badge">{{ task.created_at|date:"M d, Y" }}</span>
+            {% if task.completed %}
+            <span class="badge badge-low">✅ Completed</span>
+            {% endif %}
+        </div>
+        <div class="task-actions">
+            <a href="{% url 'task_toggle' task.pk %}" class="btn btn-success">
+                {% if task.completed %}↩️ Undo{% else %}✓ Complete{% endif %}
+            </a>
+            <a href="{% url 'task_update' task.pk %}" class="btn btn-warning">✏️ Edit</a>
+            <a href="{% url 'task_delete' task.pk %}" class="btn btn-danger">🗑️ Delete</a>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="empty-state">
+        <h2>📭 No Tasks Yet</h2>
+        <p>Start by creating your first task!</p>
+        <a href="{% url 'task_create' %}" class="btn btn-primary">Create First Task</a>
+    </div>
+{% endif %}
+{% endblock %}

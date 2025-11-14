@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: php_form_mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+    ports:
+      - "27019:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - app_network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  php_form_app:
+    build: .
+    container_name: php_form_app
+    restart: unless-stopped
+    environment:
+      MONGO_URI: mongodb://admin:password123@mongodb:27017
+      MONGO_DB: forms_db
+    ports:
+      - "8082:80"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - app_network
+    volumes:
+      - ./index.php:/var/www/html/index.php
+      - ./process.php:/var/www/html/process.php
+      - ./config.php:/var/www/html/config.php
+      - ./uploads:/var/www/html/uploads
+
+volumes:
+  mongo_data:
+    driver: local
+
+networks:
+  app_network:
+    driver: bridge

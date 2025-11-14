@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: fastapi_mongo
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - app_network
+
+  fastapi:
+    build: .
+    container_name: fastapi_app
+    restart: always
+    environment:
+      MONGO_URL: mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongodb:27017/
+      MONGO_DB: ${MONGO_DB}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongodb
+    networks:
+      - app_network
+    volumes:
+      - .:/app
+
+volumes:
+  mongo_data:
+
+networks:
+  app_network:
+    driver: bridge

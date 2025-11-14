@@ -1,0 +1,12 @@
+.env
+.env.local
+venv/
+__pycache__/
+*.py[cod]
+instance/
+.flask_session/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

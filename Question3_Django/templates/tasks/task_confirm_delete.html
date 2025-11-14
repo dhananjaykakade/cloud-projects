@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Task{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+    <a href="{% url 'task_list' %}" class="btn btn-secondary">← Back to List</a>
+</div>
+
+<div style="text-align: center; padding: 40px;">
+    <h2 style="color: #dc3545; margin-bottom: 20px;">⚠️ Delete Task</h2>
+    <p style="font-size: 1.2em; margin-bottom: 30px;">
+        Are you sure you want to delete "<strong>{{ task.title }}</strong>"?
+    </p>
+    
+    <form method="post" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">🗑️ Yes, Delete It</button>
+        <a href="{% url 'task_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}
